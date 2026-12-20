@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthy Leaf Care</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🌿 Healthy Leaf Care</h1>
+    <p>AI-Based Plant Disease Detection</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#detect">Detect Disease</a>
+    <a href="#about">About</a>
+</nav>
+
+<section id="home" class="hero">
+    <h2>Keep Your Plants Healthy!</h2>
+    <p>Upload a leaf image to learn about possible plant diseases.</p>
+    <a href="#detect" class="btn">Get Started</a>
+</section>
+
+<section id="detect" class="detect">
+    <h2>Plant Disease Detection</h2>
+    <p>Upload a clear picture of your plant leaf.</p>
+
+    <input type="file" id="leafImage" accept="image/*">
+
+    <div>
+        <img id="preview" alt="Leaf preview">
+    </div>
+
+    <button onclick="detectDisease()">Analyze Leaf</button>
+
+    <div id="result"></div>
+</section>
+
+<section id="about">
+    <h2>About Healthy Leaf Care</h2>
+    <p>
+        Healthy Leaf Care is a plant health awareness project
+        designed to help users learn about plant diseases,
+        their symptoms and possible prevention methods.
+    </p>
+</section>
+
+<footer>
+    <p>© 2026 Healthy Leaf Care | All Rights Reserved</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f8f1;
+    color: #23452b;
+}
+
+header {
+    background: #176b38;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+nav {
+    background: #104d2a;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+    font-weight: bold;
+}
+
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+    background: #d9f2dc;
+}
+
+.hero h2 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    margin-bottom: 25px;
+}
+
+.btn {
+    background: #176b38;
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.detect {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.detect h2, #about h2 {
+    margin-bottom: 20px;
+}
+
+input {
+    margin: 25px;
+}
+
+button {
+    background: #176b38;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 15px;
+}
+
+button:hover {
+    background: #104d2a;
+}
+
+#preview {
+    max-width: 250px;
+    max-height: 250px;
+    display: none;
+    margin: 15px auto;
+    border-radius: 12px;
+}
+
+#result {
+    margin: 20px;
+    font-weight: bold;
+}
+
+#about {
+    text-align: center;
+    padding: 50px 20px;
+    background: #d9f2dc;
+}
+
+footer {
+    background: #104d2a;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+@media (max-width: 600px) {
+    nav a {
+        margin: 6px;
+        font-size: 13px;
+    }
+
+    .hero h2 {
+        font-size: 26px;
+    }
+}const leafImage = document.getElementById("leafImage");
+const preview = document.getElementById("preview");
+const result = document.getElementById("result");
+
+leafImage.addEventListener("change", function () {
+    const file = this.files[0];
+
+    result.textContent = "";
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please select an image file.");
+        this.value = "";
+        return;
+    }
+
+    const imageURL = URL.createObjectURL(file);
+
+    preview.src = imageURL;
+    preview.style.display = "block";
+});
+
+function detectDisease() {
+    if (!leafImage.files.length) {
+        result.textContent = "Please upload a leaf image first!";
+        return;
+    }
+
+    result.innerHTML =
+        "Image uploaded successfully!<br>" +
+        "This is a frontend demo. Connect a trained AI model " +
+        "to identify the actual plant disease.";
+}
